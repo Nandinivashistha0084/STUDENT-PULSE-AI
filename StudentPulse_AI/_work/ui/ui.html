@@ -1,0 +1,134 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>StudentPulse UI</title>
+<style>
+:root{--bg:#0A0F1F;--surface:#121A2F;--raised:#1A2440;--border:#26314F;--text:#F8FAFC;--muted:#A5B4CC;--primary:#818CF8;--p1:#6366F1;--p2:#A855F7;--accent:#22D3EE;--ok:#4ADE80;--warn:#FBBF24;--bad:#F87171;--glow:0 18px 40px rgba(0,0,0,.45),0 0 0 1px rgba(129,140,248,.08);}
+.light{--bg:#F7F8FC;--surface:#FFFFFF;--raised:#EEF1F8;--border:#DDE2EE;--text:#0B1020;--muted:#475569;--primary:#4F46E5;--p1:#4F46E5;--p2:#7C3AED;--accent:#0891B2;--ok:#15803D;--warn:#B45309;--bad:#B91C1C;--glow:0 14px 30px rgba(15,23,42,.10),0 0 0 1px rgba(15,23,42,.03);}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);width:100vw;height:100vh;overflow:hidden}
+.dark body,body.dark{background:radial-gradient(900px 500px at 85% -10%,rgba(99,102,241,.22),transparent 60%),radial-gradient(700px 500px at -10% 110%,rgba(168,85,247,.16),transparent 60%),var(--bg)}
+.app{display:grid;grid-template-columns:232px 1fr;height:100%}
+.side{background:var(--surface);border-right:1px solid var(--border);padding:22px 16px;display:flex;flex-direction:column;gap:6px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;margin-bottom:22px}
+.logo i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--p1),var(--p2));display:grid;place-items:center;box-shadow:0 6px 18px rgba(99,102,241,.5);font-style:normal;color:#fff}
+.logo b{background:linear-gradient(90deg,var(--p1),var(--accent));-webkit-background-clip:text;color:transparent}
+.nav{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;color:var(--muted);font-size:14px;font-weight:600}
+.nav.on{background:linear-gradient(90deg,rgba(99,102,241,.95),rgba(168,85,247,.85));color:#fff;box-shadow:0 8px 22px rgba(99,102,241,.4)}
+.nav .d{width:18px;height:18px;border-radius:6px;border:2px solid currentColor;opacity:.9}
+.soon{margin-left:auto;font-size:10px;padding:2px 7px;border-radius:99px;background:var(--raised);color:var(--muted)}
+.askai{margin-top:auto;padding:14px;border-radius:14px;background:linear-gradient(135deg,rgba(34,211,238,.18),rgba(99,102,241,.18));border:1px solid rgba(34,211,238,.35);font-size:13px}
+.askai b{display:block;font-size:14px;margin-bottom:4px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:11px;font-weight:700;font-size:13px;border:0}
+.btn.p{background:linear-gradient(90deg,var(--p1),var(--p2));color:#fff;box-shadow:0 8px 20px rgba(99,102,241,.4)}
+.btn.s{background:var(--raised);color:var(--text);border:1px solid var(--border)}
+.btn.a{background:var(--accent);color:#06202a}
+.main{padding:20px 26px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.top{display:flex;align-items:center;gap:14px}
+.top h1{font-size:23px;font-weight:800}.top p{color:var(--muted);font-size:13px}
+.search{margin-left:auto;width:290px;padding:10px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--border);color:var(--muted);font-size:13px}
+.ic{width:38px;height:38px;border-radius:12px;background:var(--surface);border:1px solid var(--border);display:grid;place-items:center;color:var(--muted);font-size:16px}
+.av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#F59E0B,#EC4899);display:grid;place-items:center;font-weight:800;color:#fff;font-size:14px}
+.grid{display:grid;grid-template-columns:1.05fr 1.15fr 1fr;gap:16px;flex:1;min-height:0}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:16px 18px;box-shadow:var(--glow);position:relative;overflow:hidden}
+.card h3{font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px}.card h3 small{margin-left:auto;font-size:12px;color:var(--primary);font-weight:700}
+.sub{color:var(--muted);font-size:12px}
+.score{display:flex;gap:10px;align-items:center}
+.orb{width:190px;height:150px;position:relative;flex:none}
+.orb img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 30px rgba(168,85,247,.45))}
+.orb span{position:absolute;inset:0;display:grid;place-items:center;font-size:44px;font-weight:900;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:800}
+.amber{background:rgba(251,191,36,.16);color:var(--warn)}.green{background:rgba(74,222,128,.15);color:var(--ok)}.red{background:rgba(248,113,113,.15);color:var(--bad)}.cyan{background:rgba(34,211,238,.15);color:var(--accent)}
+.bars{display:flex;flex-direction:column;gap:15px;margin-top:12px}
+.bar{display:grid;grid-template-columns:116px 1fr 30px;align-items:center;gap:10px;font-size:12px}
+.bar .t{height:8px;border-radius:9px;background:var(--raised);overflow:hidden}.bar .t i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--p1),var(--accent))}
+.bar b{text-align:right}
+.gap{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 0;border-bottom:1px solid var(--border);font-size:13px}
+.gap:last-child{border:0}
+.gap .lv{grid-column:1;display:flex;gap:4px;margin-top:4px}.gap .lv i{width:22px;height:6px;border-radius:4px;background:var(--raised)}.gap .lv i.y{background:var(--primary)}.gap .lv i.n{background:transparent;border:1px dashed var(--accent)}
+.task{display:flex;align-items:center;gap:10px;padding:8px 0;font-size:13px}
+.cb{width:18px;height:18px;border-radius:6px;border:2px solid var(--border);flex:none}.cb.on{background:var(--ok);border-color:var(--ok)}
+.task.done span{text-decoration:line-through;color:var(--muted)}.task em{margin-left:auto;font-style:normal;font-size:11px;color:var(--muted)}
+.insight{background:linear-gradient(135deg,rgba(34,211,238,.16),rgba(99,102,241,.14));border-color:rgba(34,211,238,.35)}
+.tag{font-size:10px;font-weight:800;color:var(--accent);letter-spacing:.06em}
+.col{display:flex;flex-direction:column;gap:16px;min-height:0}
+svg text{font-family:'Segoe UI'}
+.mini{padding:28px 34px;height:100%;display:flex;flex-direction:column;gap:18px}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:20px;flex:1}
+.hero h2{font-size:46px;line-height:1.05;font-weight:900}.hero h2 b{background:linear-gradient(90deg,#818CF8,#22D3EE);-webkit-background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:17px;margin:16px 0 22px;max-width:460px}
+.hero img{width:100%;max-height:520px;object-fit:contain;filter:drop-shadow(0 30px 40px rgba(0,0,0,.5))}
+.topnav{display:flex;align-items:center;gap:26px;font-size:14px;color:var(--muted);font-weight:600}
+.topnav .logo{margin:0;color:var(--text)}
+.steps{display:flex;gap:10px;align-items:center}
+.st{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);font-weight:600}
+.st i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--raised);font-style:normal;font-weight:800;color:var(--muted)}
+.st.on i{background:linear-gradient(135deg,var(--p1),var(--p2));color:#fff}.st.ok i{background:var(--ok);color:#052e16}
+.ln{flex:1;height:3px;border-radius:3px;background:var(--raised)}.ln.on{background:linear-gradient(90deg,var(--ok),var(--p1))}
+.drop{flex:1;border:2px dashed rgba(129,140,248,.6);border-radius:20px;display:grid;place-items:center;text-align:center;background:rgba(99,102,241,.06)}
+.drop .big{width:74px;height:74px;border-radius:20px;margin:0 auto 14px;background:linear-gradient(135deg,var(--p1),var(--p2));display:grid;place-items:center;font-size:34px;color:#fff;box-shadow:0 14px 30px rgba(99,102,241,.5)}
+.msg{max-width:78%;padding:12px 15px;border-radius:16px;font-size:14px;line-height:1.45}
+.msg.u{margin-left:auto;background:linear-gradient(90deg,var(--p1),var(--p2));color:#fff;border-bottom-right-radius:4px}
+.msg.ai{background:var(--surface);border:1px solid var(--border);border-bottom-left-radius:4px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{padding:6px 12px;border-radius:99px;border:1px solid var(--border);background:var(--raised);font-size:12px;font-weight:600}
+.input{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--surface);border:1px solid var(--border);color:var(--muted);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:9px 8px;border-bottom:1px solid var(--border);text-align:left}th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+</style></head>
+<body>
+<div id="root"></div>
+<script>
+const q=new URLSearchParams(location.search);const screen=q.get('s')||'dashboard';const theme=q.get('t')||'dark';
+document.documentElement.className=theme;document.body.className=theme;
+const side=(on)=>`<aside class="side"><div class="logo"><i>&#9889;</i><span>Student<b>Pulse</b> AI</span></div>
+${[['Dashboard'],['My Profile'],['Skill Gaps'],['My Roadmap'],['AI Mentor'],['Resume Analyzer','Soon'],['Mock Interview','Soon'],['Settings']].map(([n,s])=>`<div class="nav ${n===on?'on':''}"><span class="d"></span>${n}${s?`<span class="soon">${s}</span>`:''}</div>`).join('')}
+<div class="askai"><b>&#10022; Ask AI Mentor</b><span class="sub">"Why is my score 62?"</span></div></aside>`;
+const topbar=(t,s)=>`<div class="top"><div><h1>${t}</h1><p>${s}</p></div><div class="search">&#128269;&nbsp; Search skills, tasks, resources&hellip;&nbsp; Ctrl+K</div><div class="ic">${theme==='dark'?'&#9790;':'&#9728;'}</div><div class="ic">&#128276;</div><div class="av">R</div></div>`;
+const radar=(w)=>{const sk=['SQL','Python','Excel','Power BI','Statistics','Communication','Projects','Storytelling'];const req=[4,4,3,3,3,4,3,3],me=[2,2,3,1,2,3,2,2];const c=w/2,R=w*0.36;
+const pt=(i,v)=>{const a=-Math.PI/2+i*2*Math.PI/sk.length;return[c+Math.cos(a)*R*v/5,c+Math.sin(a)*R*v/5]};
+let s=`<svg viewBox="0 0 ${w} ${w}" width="${w}" height="${w}">`;for(let l=1;l<=5;l++)s+=`<polygon points="${sk.map((_,i)=>pt(i,l).join(',')).join(' ')}" fill="none" stroke="var(--border)"/>`;
+s+=`<polygon points="${req.map((v,i)=>pt(i,v).join(',')).join(' ')}" fill="rgba(34,211,238,.10)" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 5"/>`;
+s+=`<polygon points="${me.map((v,i)=>pt(i,v).join(',')).join(' ')}" fill="rgba(129,140,248,.35)" stroke="var(--primary)" stroke-width="2.5"/>`;
+sk.forEach((n,i)=>{const[x,y]=pt(i,6.1);s+=`<text x="${x}" y="${y+4}" text-anchor="middle" font-size="12" fill="var(--muted)">${n}</text>`});return s+'</svg>'};
+const trend=()=>{const v=[41,45,50,54,56,62],m=['Jun','Jul','Aug','Sep','Oct','Nov'];const W=380,H=150;const X=i=>20+i*(W-40)/5,Y=x=>H-14-(x-35)*(H-30)/30;
+let p=v.map((x,i)=>`${X(i)},${Y(x)}`).join(' ');return `<svg viewBox="0 0 ${W} ${H+18}" width="100%" height="${H+18}"><defs><linearGradient id="ar" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#818CF8" stop-opacity=".45"/><stop offset="1" stop-color="#818CF8" stop-opacity="0"/></linearGradient></defs>
+<polygon points="${X(0)},${H} ${p} ${X(5)},${H}" fill="url(#ar)"/><polyline points="${p}" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round"/>${v.map((x,i)=>`<circle cx="${X(i)}" cy="${Y(x)}" r="4.5" fill="var(--surface)" stroke="var(--accent)" stroke-width="2.5"/><text x="${X(i)}" y="${H+14}" text-anchor="middle" font-size="11" fill="var(--muted)">${m[i]}</text>`).join('')}<text x="${X(5)}" y="${Y(62)-10}" text-anchor="middle" font-size="12" font-weight="800" fill="var(--text)">62</text></svg>`};
+const S={};
+S.dashboard=()=>`<div class="app">${side('Dashboard')}<main class="main">${topbar('Good morning, Riya','Target role: Data Analyst &middot; Final year, B.Tech CSE')}
+<div class="grid">
+ <div class="col">
+  <div class="card"><h3>Career Readiness Score <small>View breakdown &rarr;</small></h3>
+   <div class="score"><div class="orb"><img src="/assets/3d_orb.png"><span>62</span></div>
+   <div><span class="pill amber">Getting there</span><p style="font-size:26px;font-weight:900;margin:8px 0 2px;color:var(--ok)">+6</p><p class="sub">vs last month</p><p class="sub" style="margin-top:8px">Top 35% of your batch</p></div></div></div>
+  <div class="card" style="flex:1"><h3>Sub-scores</h3><div class="bars">${[['Academics',74],['Technical skills',58],['Projects',52],['Certifications',40],['Soft skills',66],['Profile & resume',78]].map(([n,v])=>`<div class="bar"><span>${n}</span><span class="t"><i style="width:${v}%"></i></span><b>${v}</b></div>`).join('')}</div></div>
+ </div>
+ <div class="col">
+  <div class="card"><h3>Top skill gaps &middot; Data Analyst <small>See all gaps</small></h3>
+   ${[['SQL (joins, window functions)',2,4,'High','red'],['Python &middot; pandas',2,4,'High','red'],['Power BI dashboards',1,3,'Medium','amber']].map(([n,a,b,p,c])=>`<div class="gap"><b>${n}</b><span class="pill ${c}">${p}</span><div class="lv">${[1,2,3,4,5].map(i=>`<i class="${i<=a?'y':i<=b?'n':''}"></i>`).join('')}</div><span class="sub" style="text-align:right">Lv ${a} &rarr; ${b}</span></div>`).join('')}
+   <div style="display:flex;gap:10px;margin-top:10px"><span class="btn p">Start learning</span><span class="btn s">Add to plan</span></div></div>
+  <div class="card" style="flex:1"><h3>Score trend <small>3M &nbsp;<b style="color:var(--text)">6M</b>&nbsp; All</small></h3>${trend()}</div>
+ </div>
+ <div class="col">
+  <div class="card"><h3>This week's plan <small>3 / 5 done</small></h3>
+   ${[['SQL joins practice set (LeetCode 10)',1,'Mon'],['pandas groupby mini-project',1,'Tue'],['Watch: Power BI basics (2 h)',1,'Wed'],['Build sales dashboard in Power BI',0,'Fri'],['Mock HR interview (AI)',0,'Sat']].map(([t,d,w])=>`<div class="task ${d?'done':''}"><span class="cb ${d?'on':''}"></span><span>${t}</span><em>${w}</em></div>`).join('')}
+   <div style="margin-top:8px"><span class="btn s">Open roadmap</span></div></div>
+  <div class="card insight"><span class="tag">&#10022; AI INSIGHT &middot; AI-GENERATED</span><p style="font-size:14px;margin:8px 0 12px;line-height:1.45">Finishing the Power BI dashboard this week could lift your <b>Projects</b> score by about 8 points.</p><span class="btn a">Ask mentor about this</span></div>
+  <div class="card" style="flex:1"><h3>Upcoming drives</h3>
+   ${[['TCS NQT','Eligible','green','28 Nov'],['Infosys SP','Eligible','green','4 Dec'],['ZS Associates','Need SQL Lv 4','amber','12 Dec']].map(([n,s,c,d])=>`<div class="task"><b style="width:120px">${n}</b><span class="pill ${c}">${s}</span><em>${d}</em></div>`).join('')}</div>
+ </div>
+</div></main></div>`;
+S.landing=()=>`<div class="mini"><div class="topnav"><div class="logo"><i>&#9889;</i><span>Student<b>Pulse</b> AI</span></div><span style="margin-left:auto">Features</span><span>For Colleges</span><span>FAQ</span><span class="btn s">Login</span></div>
+<div class="hero"><div><span class="pill cyan">AI CAREER COACH FOR STUDENTS</span><h2 style="margin-top:14px">Know exactly how <b>placement-ready</b> you are</h2><p>One readiness score, your real skill gaps for the role you want, and a week-by-week plan to close them.</p><div style="display:flex;gap:12px"><span class="btn p" style="padding:13px 22px;font-size:15px">Get Started Free</span><span class="btn s" style="padding:13px 22px;font-size:15px">For Colleges</span></div></div><img src="/assets/3d_hero.png"></div></div>`;
+S.onboarding=()=>`<div class="mini"><div class="topnav"><div class="logo"><i>&#9889;</i><span>Student<b>Pulse</b> AI</span></div><span style="margin-left:auto" class="sub">Step 2 of 5 &middot; 40% complete</span></div>
+<div class="steps">${[['Basic info','ok'],['Upload resume','on'],['Academics',''],['Skills & projects',''],['Career goal','']].map(([n,c],i)=>`${i?`<span class="ln ${c?'on':''}"></span>`:''}<span class="st ${c}"><i>${c==='ok'?'&#10003;':i+1}</i>${n}</span>`).join('')}</div>
+<div class="drop"><div><div class="big">&#8679;</div><h2 style="font-size:24px">Drop your resume here</h2><p class="sub" style="font-size:14px;margin:6px 0 16px">PDF or DOCX &middot; AI fills your profile in about 20 seconds</p><span class="btn p">Upload Resume</span>&nbsp; <span class="btn s">Skip, I'll fill manually</span></div></div>
+<div style="display:flex;justify-content:space-between"><span class="btn s">&larr; Back</span><span class="btn p">Save &amp; Continue &rarr;</span></div></div>`;
+S.skillgap=()=>`<div class="mini" style="flex-direction:row;gap:22px"><div class="card" style="width:330px;display:grid;place-items:center"><h3 style="align-self:start;width:100%">You vs Data Analyst</h3>${radar(290)}<div style="display:flex;gap:16px;font-size:12px"><span style="color:var(--primary)">&#9632; You</span><span style="color:var(--accent)">&#9632; Required</span></div></div>
+<div class="card" style="flex:1"><h3>Skill gaps <small><span class="pill cyan">Quick wins</span></small></h3><table><tr><th>Skill</th><th>Need</th><th>You</th><th>Priority</th><th>Hours</th></tr>
+${[['SQL',4,2,'High','red',18],['Python &middot; pandas',4,2,'High','red',20],['Power BI',3,1,'Medium','amber',12],['Statistics',3,2,'Medium','amber',10],['Storytelling',3,2,'Low','green',6]].map(([n,a,b,p,c,h])=>`<tr><td><b>${n}</b></td><td>${a}</td><td>${b}</td><td><span class="pill ${c}">${p}</span></td><td>${h} h</td></tr>`).join('')}</table></div></div>`;
+S.mentor=()=>`<div class="mini"><div class="topnav"><div class="logo"><i>&#10022;</i><span>AI <b>Career Mentor</b></span></div><span style="margin-left:auto" class="btn s">+ New chat</span></div>
+<div class="msg u">Why is my readiness score 62? What should I do first?</div>
+<div class="msg ai"><span class="tag">&#10022; AI-GENERATED</span><br>Your score is held back mostly by <b>Technical skills (58)</b> and <b>Projects (52)</b>. For a Data Analyst role, SQL is your biggest gap: level 2 of the required 4.<br><br>Start with 4 hours of SQL joins practice this week, then build one Power BI dashboard project.<div class="chips" style="margin-top:10px"><span class="chip">&#43; Add to plan</span><span class="chip">Open skill gap</span><span class="chip">&#128077;</span><span class="chip">&#128078;</span></div></div>
+<div class="chips"><span class="chip">Am I ready for TCS NQT?</span><span class="chip">Suggest a project</span><span class="chip">30-day SQL plan</span></div>
+<div class="input" style="margin-top:auto">&#128206;&nbsp; Ask anything about your career&hellip;<span class="btn p" style="margin-left:auto">Send &#10148;</span></div></div>`;
+document.getElementById('root').innerHTML=S[screen]();
+document.getElementById('root').style.height='100%';
+</script>
+</body></html>

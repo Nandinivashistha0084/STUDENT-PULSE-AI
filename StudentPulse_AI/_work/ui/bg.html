@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;width:100vw;height:100vh;overflow:hidden;background:#0A0F1F}
+.g{position:absolute;inset:0}
+</style></head><body>
+<div class="g" id="g"></div>
+<script>
+const v=new URLSearchParams(location.search).get('v')||'content';
+const strong=v==='title';
+document.getElementById('g').style.background=[
+ `radial-gradient(${strong?1100:900}px ${strong?700:520}px at 92% -8%, rgba(99,102,241,${strong?.42:.26}), transparent 62%)`,
+ `radial-gradient(800px 600px at -8% 112%, rgba(168,85,247,${strong?.34:.18}), transparent 60%)`,
+ `radial-gradient(600px 380px at 55% 120%, rgba(34,211,238,${strong?.16:.07}), transparent 60%)`,
+ 'radial-gradient(rgba(148,163,255,.10) 1.2px, transparent 1.3px) 0 0/34px 34px',
+ '#0A0F1F'].join(',');
+document.body.insertAdjacentHTML('beforeend',`<svg class="g" viewBox="0 0 1600 900" preserveAspectRatio="none">
+<defs><linearGradient id="s" x1="0" x2="1"><stop offset="0" stop-color="#6366F1" stop-opacity="0"/><stop offset=".45" stop-color="#6366F1" stop-opacity=".55"/><stop offset=".8" stop-color="#A855F7" stop-opacity=".75"/><stop offset="1" stop-color="#22D3EE" stop-opacity=".9"/></linearGradient>
+<linearGradient id="s2" x1="1" x2="0"><stop offset="0" stop-color="#22D3EE" stop-opacity=".6"/><stop offset=".6" stop-color="#8B5CF6" stop-opacity=".25"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/></linearGradient>
+<filter id="b"><feGaussianBlur stdDeviation="6"/></filter><filter id="b2"><feGaussianBlur stdDeviation="22"/></filter></defs>
+<path d="M ${strong?600:900} 900 C 1150 ${strong?790:850}, 1380 ${strong?720:800}, 1600 ${strong?560:690} L 1600 900 Z" fill="url(#s)" opacity=".55" filter="url(#b2)"/>
+<path d="M ${strong?700:1000} 900 C 1200 ${strong?820:870}, 1420 ${strong?760:830}, 1600 ${strong?620:740}" stroke="url(#s)" stroke-width="3" fill="none"/>
+<path d="M ${strong?760:1060} 900 C 1240 ${strong?845:885}, 1450 ${strong?800:860}, 1600 ${strong?690:790}" stroke="url(#s2)" stroke-width="1.5" fill="none" filter="url(#b)"/>
+${strong?`<path d="M 0 ${120} C 220 160, 380 60, 620 0" stroke="url(#s2)" stroke-width="2" fill="none" opacity=".7"/>`:''}
+</svg>`);
+</script></body></html>
